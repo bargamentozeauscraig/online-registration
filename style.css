@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#eef2f7;color:#1f2937}
+[hidden]{display:none!important}
+main{max-width:460px;margin:auto;padding:16px}
+h1{text-align:center;color:#1d4ed8}
+.card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 4px 14px #0001}
+label{display:block;margin:12px 0;font-size:14px}
+input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{width:100%;padding:11px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font:inherit;cursor:pointer}
+a{color:#1d4ed8}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;background:#1d4ed8;padding:12px}
+nav a{color:#fff;text-decoration:none}
+nav button{width:auto;background:#fff;color:#1d4ed8;padding:6px 12px}
+dt{font-weight:600;margin-top:10px}
+dd{margin:0}
+#msg{margin:0;padding:10px;text-align:center;background:#fef3c7}
+#msg:empty{display:none}
+
+/* School colors: dark blue, orange, white */
+:root{--blue:#1b1464;--orange:#f7a600}
+body{background:var(--blue)}
+h1{color:#fff}
+h2{color:var(--blue);border-bottom:3px solid var(--orange);padding-bottom:8px}
+.logo{display:block;margin:0 auto;max-width:200px;background:#fff;padding:10px;border-radius:12px}
+.card{background:#fff;border-top:6px solid var(--orange)}
+button{background:var(--orange);color:var(--blue);font-weight:700}
+a{color:var(--blue)}
+nav{background:var(--blue);border-bottom:4px solid var(--orange)}
+nav a{color:#fff}
+nav a:hover{color:var(--orange)}
+nav button{background:var(--orange);color:var(--blue)}
+#app{min-height:100vh;background:#fff}
+input:focus,select:focus{outline:2px solid var(--orange)}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Registration System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="msg" role="status"></p>
+
+<main id="auth">
+  <img class="logo" src="logo.png" alt="USTP logo">
+  <h1>Online Registration System</h1>
+
+  <form id="login" class="card view">
+    <h2>Log In</h2>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button>Log In</button>
+    <p><a href="#signup">Create account</a> · <a href="#forgot">Forgot password?</a></p>
+  </form>
+
+  <form id="signup" class="card view">
+    <h2>Create Account</h2>
+    <label>Full name <input name="name" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password (6+ characters) <input name="password" type="password" minlength="6" required></label>
+    <label>Confirm password <input name="confirm" type="password" required></label>
+    <label>Security question: What is your favorite food? <input name="answer" required></label>
+    <button>Create Account</button>
+    <p><a href="#login">Back to log in</a></p>
+  </form>
+
+  <form id="forgot" class="card view">
+    <h2>Forgot Password</h2>
+    <label>Email <input name="email" type="email" required></label>
+    <label>What is your favorite food? <input name="answer" required></label>
+    <label>New password <input name="password" type="password" minlength="6" required></label>
+    <button>Reset Password</button>
+    <p><a href="#login">Back to log in</a></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#register">Registration</a>
+    <a href="#info">Information</a>
+    <a href="#status">Status</a>
+    <a href="#settings">Settings</a>
+    <button id="logout" type="button">Log Out</button>
+  </nav>
+  <main>
+    <section id="dashboard" class="card view">
+      <h2>Welcome, <span data-f="name"></span></h2>
+      <p>Registration status: <strong data-f="status"></strong></p>
+      <p>Course: <span data-f="course"></span></p>
+      <p><a href="#register">Fill out or update your registration</a></p>
+    </section>
+
+    <form id="register" class="card view">
+      <h2>Registration Form</h2>
+      <label>Student ID <input name="studentId" required></label>
+      <label>Course
+        <select name="course" required>
+          <option value="">Choose a course</option>
+          <option>BS Information Technology</option>
+          <option>BS Computer Science</option>
+          <option>BS Information Systems</option>
+        </select>
+      </label>
+      <label>Year level
+        <select name="year" required>
+          <option value="">Choose a year</option>
+          <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+        </select>
+      </label>
+      <label>Contact number <input name="phone" type="tel" required></label>
+      <label>Address <input name="address" required></label>
+      <button>Submit Registration</button>
+    </form>
+
+    <section id="info" class="card view">
+      <h2>My Information</h2>
+      <dl>
+        <dt>Name</dt><dd data-f="name"></dd>
+        <dt>Email</dt><dd data-f="email"></dd>
+        <dt>Student ID</dt><dd data-f="studentId"></dd>
+        <dt>Course</dt><dd data-f="course"></dd>
+        <dt>Year level</dt><dd data-f="year"></dd>
+        <dt>Contact number</dt><dd data-f="phone"></dd>
+        <dt>Address</dt><dd data-f="address"></dd>
+      </dl>
+    </section>
+
+    <section id="status" class="card view">
+      <h2>Registration Status</h2>
+      <p>Status: <strong data-f="status"></strong></p>
+      <p>Date submitted: <span data-f="date"></span></p>
+      <button id="cancel" type="button">Cancel Registration</button>
+    </section>
+
+    <section id="settings" class="card view">
+      <h2>Settings</h2>
+      <form id="profile">
+        <label>Full name <input name="name" required></label>
+        <button>Save Name</button>
+      </form>
+      <form id="password">
+        <label>Current password <input name="current" type="password" required></label>
+        <label>New password <input name="password" type="password" minlength="6" required></label>
+        <button>Change Password</button>
+      </form>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
